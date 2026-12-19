@@ -1,12 +1,17 @@
 const request = async (path, { method = 'GET', body, token } = {}) => {
-  const headers = { 'Content-Type': 'application/json' }
+  const headers = {}
   if (token) {
     headers.Authorization = `Bearer ${token}`
+  }
+  let payload
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json'
+    payload = JSON.stringify(body)
   }
   const response = await fetch(`/api/v1${path}`, {
     method,
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: payload,
   })
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {

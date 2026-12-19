@@ -17,7 +17,10 @@ import { notifications } from '@mantine/notifications'
 import { IconArrowRight } from '@tabler/icons-react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
-import { createMessage, getChannels, getMessages } from '../api.js'
+import ChannelsList from '../components/ChannelsList.jsx'
+import ChannelModals from '../components/ChannelModals.jsx'
+import { createMessage, getMessages } from '../api.js'
+import useChannels from '../hooks/useChannels.js'
 import useSocket from '../hooks/useSocket.js'
 import useAuthStore from '../stores/authStore.js'
 import useUiStore from '../stores/uiStore.js'
@@ -39,10 +42,7 @@ const HomePage = ({ socket }) => {
     },
   })
 
-  const { data: channels = [], isLoading: isChannelsLoading } = useQuery({
-    queryKey: ['channels'],
-    queryFn: () => getChannels(token),
-  })
+  const { data: channels = [] } = useChannels()
   const { data: messages = [], isLoading: isMessagesLoading } = useQuery({
     queryKey: ['messages'],
     queryFn: () => getMessages(token),
@@ -85,35 +85,21 @@ const HomePage = ({ socket }) => {
         </Group>
       </AppShell.Header>
       <AppShell.Navbar p="md">
-        <Title order={4} mb="md">
-          Каналы
-        </Title>
-        <Stack gap={4}>
-          {channels.map((channel) => (
-            <Paper
-              key={channel.id}
-              p="xs"
-              radius="sm"
-              bg={channel.id === currentChannelId ? 'gray.1' : undefined}
-              style={{ cursor: 'pointer' }}
-              onClick={() => setCurrentChannelId(channel.id)}
-            >
-              <Text fw={700}>{`# ${channel.name}`}</Text>
-            </Paper>
-          ))}
-        </Stack>
+        <ChannelsList />
       </AppShell.Navbar>
       <AppShell.Main>
         <Stack h="100%" p="md" gap="md">
           <Paper withBorder p="md" radius="sm">
-            <Text fw={700}>{`# ${currentChannel?.name ?? ''}`}</Text>
+            <Text fw={700} lineClamp={1}>
+              {`# ${currentChannel?.name ?? ''}`}
+            </Text>
             <Text c="dimmed" size="sm">
               {`${channelMessages.length} сообщений`}
             </Text>
           </Paper>
           <ScrollArea flex={1}>
-            {(isChannelsLoading || isMessagesLoading) && <Loader />}
             <Stack gap="xs">
+              {isMessagesLoading && <Loader />}
               {channelMessages.map((message) => (
                 <Box key={message.id}>
                   <Text fw={700} size="sm">
@@ -128,7 +114,7 @@ const HomePage = ({ socket }) => {
             <TextInput
               placeholder="Введите сообщение..."
               rightSection={
-                <ActionIcon type="submit" variant="outline" loading={createMessageMutation.isPending}>
+                <ActionIcon aria-label="Отправить сообщение" type="submit" variant="outline" loading={createMessageMutation.isPending}>
                   <IconArrowRight size={16} />
                 </ActionIcon>
               }
@@ -137,6 +123,7 @@ const HomePage = ({ socket }) => {
           </Box>
         </Stack>
       </AppShell.Main>
+      <ChannelModals />
     </AppShell>
   )
 }
