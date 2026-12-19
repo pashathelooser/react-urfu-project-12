@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Alert, Button, Paper, PasswordInput, TextInput, Title } from '@mantine/core'
+import { Anchor, Alert, Box, Button, Paper, PasswordInput, TextInput, Title } from '@mantine/core'
+import { Link } from 'react-router-dom'
+import Header from '../components/Header.jsx'
 import { useForm } from '@mantine/form'
 import { useNavigate } from 'react-router-dom'
 import { login as loginRequest } from '../api.js'
@@ -33,7 +35,11 @@ const LoginPage = () => {
   }
 
   return (
-    <Paper component="form" maw={400} mx="auto" mt={40} p="xl" shadow="sm" onSubmit={form.onSubmit(handleSubmit)}>
+    <Box>
+      <Paper withBorder p="md">
+        <Header />
+      </Paper>
+      <Paper component="form" maw={400} mx="auto" mt={40} p="xl" shadow="sm" onSubmit={form.onSubmit(handleSubmit)}>
       <Title order={1} mb="lg" ta="center">
         Войти
       </Title>
@@ -44,10 +50,17 @@ const LoginPage = () => {
       )}
       <TextInput mb="md" label="Ваш ник" autoComplete="username" {...form.getInputProps('username')} />
       <PasswordInput mb="lg" label="Пароль" autoComplete="current-password" {...form.getInputProps('password')} />
-      <Button fullWidth type="submit">
-        Войти
-      </Button>
-    </Paper>
+        <Button fullWidth type="submit">
+          Войти
+        </Button>
+        <Title order={5} ta="center" mt="md" fw={400}>
+          Нет аккаунта?{' '}
+          <Anchor component={Link} to="/signup">
+            Регистрация
+          </Anchor>
+        </Title>
+      </Paper>
+    </Box>
   )
 }
 

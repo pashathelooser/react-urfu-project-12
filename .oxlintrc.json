@@ -13,7 +13,9 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {},
+  "rules": {
+    "no-undef": "error"
+  },
   "env": {
     "builtin": true,
     "browser": true,

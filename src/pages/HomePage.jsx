@@ -3,22 +3,21 @@ import {
   ActionIcon,
   AppShell,
   Box,
-  Group,
   Loader,
   Paper,
   ScrollArea,
   Stack,
   Text,
   TextInput,
-  Title,
 } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { notifications } from '@mantine/notifications'
 import { IconArrowRight } from '@tabler/icons-react'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useNavigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import ChannelsList from '../components/ChannelsList.jsx'
 import ChannelModals from '../components/ChannelModals.jsx'
+import Header from '../components/Header.jsx'
 import { createMessage, getMessages } from '../api.js'
 import useChannels from '../hooks/useChannels.js'
 import useSocket from '../hooks/useSocket.js'
@@ -28,10 +27,8 @@ import useUiStore from '../stores/uiStore.js'
 const HomePage = ({ socket }) => {
   const token = useAuthStore((state) => state.token)
   const username = useAuthStore((state) => state.username)
-  const logout = useAuthStore((state) => state.logout)
   const currentChannelId = useUiStore((state) => state.currentChannelId)
   const setCurrentChannelId = useUiStore((state) => state.setCurrentChannelId)
-  const navigate = useNavigate()
 
   useSocket(socket)
 
@@ -69,20 +66,14 @@ const HomePage = ({ socket }) => {
   const currentChannel = channels.find((channel) => channel.id === currentChannelId)
   const channelMessages = messages.filter((message) => message.channelId === currentChannelId)
 
-  const handleLogout = () => {
-    logout()
-    navigate('/login')
+  if (!token) {
+    return <Navigate to="/login" replace />
   }
 
   return (
     <AppShell header={{ height: 50 }} navbar={{ width: 300, breakpoint: 'sm' }} padding="0">
       <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between">
-          <Title order={3}>Hexlet Chat</Title>
-          <ActionIcon variant="outline" onClick={handleLogout}>
-            Выйти
-          </ActionIcon>
-        </Group>
+        <Header />
       </AppShell.Header>
       <AppShell.Navbar p="md">
         <ChannelsList />
