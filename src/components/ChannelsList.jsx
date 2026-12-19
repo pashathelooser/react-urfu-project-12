@@ -1,4 +1,4 @@
-import { ActionIcon, Group, Menu, Paper, Stack, Text, Title } from '@mantine/core'
+import { ActionIcon, Button, Group, Menu, Stack, Text, Title } from '@mantine/core'
 import { IconChevronDown, IconPlus } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import useChannels from '../hooks/useChannels.js'
@@ -15,32 +15,28 @@ const ChannelsList = () => {
     <>
       <Group justify="space-between" mb="md">
         <Title order={4}>{t('channels.title')}</Title>
-        <ActionIcon aria-label={t('channels.add')} variant="subtle" color="blue" onClick={() => openModal({ type: 'create' })}>
+        <ActionIcon aria-label="+" variant="subtle" color="blue" onClick={() => openModal({ type: 'create' })}>
           <IconPlus size={18} />
         </ActionIcon>
       </Group>
       <Stack gap={4}>
         {channels.map((channel) => (
-          <Paper
+          <Button
             key={channel.id}
+            fullWidth
+            justify="flex-start"
+            variant={channel.id === currentChannelId ? 'light' : 'subtle'}
             p="xs"
-            radius="sm"
-            bg={channel.id === currentChannelId ? 'gray.1' : undefined}
-            style={{ cursor: 'pointer' }}
             onClick={() => setCurrentChannelId(channel.id)}
           >
-            <Group justify="space-between" wrap="nowrap">
+            <Group justify="space-between" wrap="nowrap" w="100%">
               <Text fw={700} lineClamp={1}>
                 {`# ${channel.name}`}
               </Text>
               {channel.id === currentChannelId && (
                 <Menu position="bottom-start">
                   <Menu.Target>
-                    <ActionIcon
-                      aria-label={t('channels.actions')}
-                      variant="subtle"
-                      onClick={(event) => event.stopPropagation()}
-                    >
+                    <ActionIcon aria-hidden="true" variant="subtle" onClick={(event) => event.stopPropagation()}>
                       <IconChevronDown size={16} />
                     </ActionIcon>
                   </Menu.Target>
@@ -57,7 +53,7 @@ const ChannelsList = () => {
                 </Menu>
               )}
             </Group>
-          </Paper>
+          </Button>
         ))}
       </Stack>
     </>

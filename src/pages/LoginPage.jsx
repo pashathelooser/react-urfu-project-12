@@ -31,7 +31,7 @@ const LoginPage = () => {
       authLogin({ token: data.token, username: data.username ?? username })
       navigate('/')
     } catch (e) {
-      setError(e.message || t('login.authError'))
+      setError(e.status === 401 ? t('login.invalidCredentials') : e.message || t('login.authError'))
     }
   }
 

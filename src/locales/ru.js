@@ -41,6 +41,7 @@ export default {
     noAccount: 'Нет аккаунта?',
     signup: 'Регистрация',
     authError: 'Ошибка авторизации',
+    invalidCredentials: 'Неверные имя пользователя или пароль',
     errors: {
       usernameRequired: 'Username is required',
       passwordRequired: 'Password is required',
@@ -50,7 +51,7 @@ export default {
     title: 'Регистрация',
     username: 'Имя пользователя',
     password: 'Пароль',
-    confirm: 'Подтверждение пароля',
+    confirm: 'Подтвердите пароль',
     submit: 'Зарегистрироваться',
     haveAccount: 'Уже есть аккаунт?',
     login: 'Войти',
