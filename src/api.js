@@ -21,4 +21,8 @@ export const login = (credentials) => request('/login', { method: 'POST', body: 
 
 export const signup = (credentials) => request('/signup', { method: 'POST', body: credentials })
 
+export const getChannels = (token) => request('/channels', { token })
+
+export const getMessages = (token) => request('/messages', { token })
+
 export default request
