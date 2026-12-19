@@ -15,6 +15,7 @@ import { notifications } from '@mantine/notifications'
 import { IconArrowRight } from '@tabler/icons-react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { queryClient } from '../queryClient.js'
 import { Navigate } from 'react-router-dom'
 import { maskProfanity } from '../profanity.js'
 import ChannelsList from '../components/ChannelsList.jsx'
@@ -64,7 +65,14 @@ const HomePage = ({ socket }) => {
 
   const createMessageMutation = useMutation({
     mutationFn: (body) => createMessage({ body, channelId: currentChannelId, username }, token),
-    onSuccess: () => messageForm.reset(),
+    onSuccess: (message) => {
+      queryClient.setQueryData(['messages'], (prev) =>
+        prev === undefined || prev.some((item) => item.id === message.id)
+          ? prev
+          : [...prev, message],
+      )
+      messageForm.reset()
+    },
     onError: (error) => {
       notifications.show({ color: 'red', title: t('common.error'), message: error.message })
     },
@@ -120,7 +128,11 @@ const HomePage = ({ socket }) => {
           </ScrollArea>
           <Box
             component="form"
-            onSubmit={messageForm.onSubmit((values) => createMessageMutation.mutate(maskProfanity(values.body)))}
+            onSubmit={messageForm.onSubmit((values) => {
+              if (currentChannelId) {
+                createMessageMutation.mutate(maskProfanity(values.body))
+              }
+            })}
           >
             <TextInput
               placeholder={t('chat.placeholder')}

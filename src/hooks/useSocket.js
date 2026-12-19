@@ -25,7 +25,14 @@ const useSocket = (socket) => {
       queryClient.setQueryData(['messages'], (prev) => (prev === undefined ? prev : prev.filter((item) => item.channelId !== id)))
     }
     const onNewMessage = (message) =>
-      queryClient.setQueryData(['messages'], (prev) => (prev === undefined ? prev : [...prev, message]))
+      queryClient.setQueryData(['messages'], (prev) => {
+        if (prev === undefined) {
+          return prev
+        }
+        return prev.some((item) => item.id === message.id)
+          ? prev.map((item) => (item.id === message.id ? message : item))
+          : [...prev, message]
+      })
     const onRenameMessage = (message) =>
       queryClient.setQueryData(['messages'], (prev) =>
         prev === undefined ? prev : prev.map((item) => (item.id === message.id ? message : item)),
