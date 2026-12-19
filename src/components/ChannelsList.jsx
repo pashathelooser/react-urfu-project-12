@@ -1,9 +1,11 @@
 import { ActionIcon, Group, Menu, Paper, Stack, Text, Title } from '@mantine/core'
 import { IconChevronDown, IconPlus } from '@tabler/icons-react'
+import { useTranslation } from 'react-i18next'
 import useChannels from '../hooks/useChannels.js'
 import useUiStore from '../stores/uiStore.js'
 
 const ChannelsList = () => {
+  const { t } = useTranslation()
   const { data: channels = [] } = useChannels()
   const currentChannelId = useUiStore((state) => state.currentChannelId)
   const setCurrentChannelId = useUiStore((state) => state.setCurrentChannelId)
@@ -12,8 +14,8 @@ const ChannelsList = () => {
   return (
     <>
       <Group justify="space-between" mb="md">
-        <Title order={4}>Каналы</Title>
-        <ActionIcon aria-label="Добавить канал" variant="subtle" color="blue" onClick={() => openModal({ type: 'create' })}>
+        <Title order={4}>{t('channels.title')}</Title>
+        <ActionIcon aria-label={t('channels.add')} variant="subtle" color="blue" onClick={() => openModal({ type: 'create' })}>
           <IconPlus size={18} />
         </ActionIcon>
       </Group>
@@ -34,15 +36,21 @@ const ChannelsList = () => {
               {channel.id === currentChannelId && (
                 <Menu position="bottom-start">
                   <Menu.Target>
-                    <ActionIcon aria-label="Действия с каналом" variant="subtle" onClick={(event) => event.stopPropagation()}>
+                    <ActionIcon
+                      aria-label={t('channels.actions')}
+                      variant="subtle"
+                      onClick={(event) => event.stopPropagation()}
+                    >
                       <IconChevronDown size={16} />
                     </ActionIcon>
                   </Menu.Target>
                   <Menu.Dropdown>
-                    <Menu.Item onClick={() => openModal({ type: 'rename', channel })}>Переименовать</Menu.Item>
+                    <Menu.Item onClick={() => openModal({ type: 'rename', channel })}>
+                      {t('channels.rename')}
+                    </Menu.Item>
                     {channel.removable && (
                       <Menu.Item color="red" onClick={() => openModal({ type: 'delete', channel })}>
-                        Удалить
+                        {t('channels.delete')}
                       </Menu.Item>
                     )}
                   </Menu.Dropdown>

@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Alert, Anchor, Box, Button, Paper, PasswordInput, TextInput, Title } from '@mantine/core'
 import { useForm } from '@mantine/form'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { signup as signupRequest } from '../api.js'
 import Header from '../components/Header.jsx'
 import useAuthStore from '../stores/authStore.js'
 
 const SignupPage = () => {
+  const { t } = useTranslation()
   const [error, setError] = useState(null)
   const navigate = useNavigate()
   const authLogin = useAuthStore((state) => state.login)
@@ -21,28 +23,28 @@ const SignupPage = () => {
       username: (value) => {
         const trimmed = value.trim()
         if (!trimmed) {
-          return 'Username is required'
+          return t('signup.errors.usernameRequired')
         }
         if (trimmed.length < 3 || trimmed.length > 20) {
-          return 'Username must be from 3 to 20 characters'
+          return t('signup.errors.usernameLength')
         }
         return null
       },
       password: (value) => {
         if (!value) {
-          return 'Password is required'
+          return t('signup.errors.passwordRequired')
         }
         if (value.length < 6) {
-          return 'Password must be at least 6 characters'
+          return t('signup.errors.passwordLength')
         }
         return null
       },
       confirmPassword: (value, values) => {
         if (!value) {
-          return 'Password is required'
+          return t('signup.errors.confirmRequired')
         }
         if (value !== values.password) {
-          return 'Passwords do not match'
+          return t('signup.errors.confirmMismatch')
         }
         return null
       },
@@ -56,7 +58,7 @@ const SignupPage = () => {
       authLogin({ token: data.token, username: data.username ?? username })
       navigate('/')
     } catch (e) {
-      setError(e.message || 'Ошибка регистрации')
+      setError(e.message || t('signup.regError'))
     }
   }
 
@@ -67,23 +69,23 @@ const SignupPage = () => {
       </Paper>
       <Paper component="form" maw={400} mx="auto" mt={40} p="xl" shadow="sm" onSubmit={form.onSubmit(handleSubmit)}>
         <Title order={1} mb="lg" ta="center">
-          Регистрация
+          {t('signup.title')}
         </Title>
         {error && (
           <Alert color="red" mb="md">
             {error}
           </Alert>
         )}
-        <TextInput mb="md" label="Имя пользователя" autoComplete="username" {...form.getInputProps('username')} />
-        <PasswordInput mb="md" label="Пароль" autoComplete="new-password" {...form.getInputProps('password')} />
-        <PasswordInput mb="lg" label="Подтверждение пароля" autoComplete="new-password" {...form.getInputProps('confirmPassword')} />
+        <TextInput mb="md" label={t('signup.username')} autoComplete="username" {...form.getInputProps('username')} />
+        <PasswordInput mb="md" label={t('signup.password')} autoComplete="new-password" {...form.getInputProps('password')} />
+        <PasswordInput mb="lg" label={t('signup.confirm')} autoComplete="new-password" {...form.getInputProps('confirmPassword')} />
         <Button fullWidth type="submit">
-          Зарегистрироваться
+          {t('signup.submit')}
         </Button>
         <Title order={5} ta="center" mt="md" fw={400}>
-          Уже есть аккаунт?{' '}
+          {t('signup.haveAccount')}{' '}
           <Anchor component={Link} to="/login">
-            Войти
+            {t('signup.login')}
           </Anchor>
         </Title>
       </Paper>

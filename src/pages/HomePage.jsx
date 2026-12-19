@@ -14,6 +14,7 @@ import { useForm } from '@mantine/form'
 import { notifications } from '@mantine/notifications'
 import { IconArrowRight } from '@tabler/icons-react'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
 import ChannelsList from '../components/ChannelsList.jsx'
 import ChannelModals from '../components/ChannelModals.jsx'
@@ -25,6 +26,7 @@ import useAuthStore from '../stores/authStore.js'
 import useUiStore from '../stores/uiStore.js'
 
 const HomePage = ({ socket }) => {
+  const { t } = useTranslation()
   const token = useAuthStore((state) => state.token)
   const username = useAuthStore((state) => state.username)
   const currentChannelId = useUiStore((state) => state.currentChannelId)
@@ -35,7 +37,7 @@ const HomePage = ({ socket }) => {
   const messageForm = useForm({
     initialValues: { body: '' },
     validate: {
-      body: (value) => (value.trim() ? null : 'Message cannot be empty'),
+      body: (value) => (value.trim() ? null : t('chat.emptyBody')),
     },
   })
 
@@ -49,7 +51,7 @@ const HomePage = ({ socket }) => {
     mutationFn: (body) => createMessage({ body, channelId: currentChannelId, username }, token),
     onSuccess: () => messageForm.reset(),
     onError: (error) => {
-      notifications.show({ color: 'red', title: 'Ошибка', message: error.message })
+      notifications.show({ color: 'red', title: t('common.error'), message: error.message })
     },
   })
 
@@ -85,7 +87,7 @@ const HomePage = ({ socket }) => {
               {`# ${currentChannel?.name ?? ''}`}
             </Text>
             <Text c="dimmed" size="sm">
-              {`${channelMessages.length} сообщений`}
+              {t('chat.messagesCount', { count: channelMessages.length })}
             </Text>
           </Paper>
           <ScrollArea flex={1}>
@@ -103,9 +105,9 @@ const HomePage = ({ socket }) => {
           </ScrollArea>
           <Box component="form" onSubmit={messageForm.onSubmit((values) => createMessageMutation.mutate(values.body))}>
             <TextInput
-              placeholder="Введите сообщение..."
+              placeholder={t('chat.placeholder')}
               rightSection={
-                <ActionIcon aria-label="Отправить сообщение" type="submit" variant="outline" loading={createMessageMutation.isPending}>
+                <ActionIcon aria-label={t('chat.send')} type="submit" variant="outline" loading={createMessageMutation.isPending}>
                   <IconArrowRight size={16} />
                 </ActionIcon>
               }
