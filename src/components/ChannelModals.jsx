@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { maskProfanity } from '../profanity.js'
 import { createChannel, deleteChannel, renameChannel } from '../api.js'
 import useChannels from '../hooks/useChannels.js'
-import useAuthStore from '../stores/authStore.js'
-import useUiStore from '../stores/uiStore.js'
+import { useAuthStore } from '../stores/context.js'
+import { useUiStore } from '../stores/context.js'
 
 const useNameRules = () => {
   const { t } = useTranslation()

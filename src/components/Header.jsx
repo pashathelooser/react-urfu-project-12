@@ -1,7 +1,7 @@
 import { ActionIcon, Group, Title } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
-import useAuthStore from '../stores/authStore.js'
+import { useAuthStore } from '../stores/context.js'
 
 const Header = () => {
   const { t } = useTranslation()

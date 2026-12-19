@@ -13,9 +13,8 @@ import {
 import { useForm } from '@mantine/form'
 import { notifications } from '@mantine/notifications'
 import { IconArrowRight } from '@tabler/icons-react'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { queryClient } from '../queryClient.js'
 import { Navigate } from 'react-router-dom'
 import { maskProfanity } from '../profanity.js'
 import ChannelsList from '../components/ChannelsList.jsx'
@@ -24,11 +23,12 @@ import Header from '../components/Header.jsx'
 import { createMessage, getMessages } from '../api.js'
 import useChannels from '../hooks/useChannels.js'
 import useSocket from '../hooks/useSocket.js'
-import useAuthStore from '../stores/authStore.js'
-import useUiStore from '../stores/uiStore.js'
+import { useAuthStore } from '../stores/context.js'
+import { useUiStore } from '../stores/context.js'
 
 const HomePage = ({ socket }) => {
   const { t } = useTranslation()
+  const queryClient = useQueryClient()
   const token = useAuthStore((state) => state.token)
   const username = useAuthStore((state) => state.username)
   const currentChannelId = useUiStore((state) => state.currentChannelId)

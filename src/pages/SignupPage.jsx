@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { signup as signupRequest } from '../api.js'
 import Header from '../components/Header.jsx'
-import useAuthStore from '../stores/authStore.js'
+import { useAuthStore } from '../stores/context.js'
 
 const SignupPage = () => {
   const { t } = useTranslation()

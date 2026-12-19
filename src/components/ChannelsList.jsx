@@ -2,7 +2,7 @@ import { ActionIcon, Group, Menu, Paper, Stack, Text, Title } from '@mantine/cor
 import { IconChevronDown, IconPlus } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import useChannels from '../hooks/useChannels.js'
-import useUiStore from '../stores/uiStore.js'
+import { useUiStore } from '../stores/context.js'
 
 const ChannelsList = () => {
   const { t } = useTranslation()
