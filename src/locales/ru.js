@@ -28,6 +28,7 @@ export default {
   },
   chat: {
     placeholder: 'Введите сообщение...',
+    newMessage: 'Новое сообщение',
     send: 'Отправить сообщение',
     messagesCount: '{{count}} сообщений',
     emptyBody: 'Message cannot be empty',

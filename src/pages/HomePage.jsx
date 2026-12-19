@@ -136,6 +136,7 @@ const HomePage = ({ socket }) => {
           >
             <TextInput
               placeholder={t('chat.placeholder')}
+              aria-label={t('chat.newMessage')}
               rightSection={
                 <ActionIcon aria-label={t('chat.send')} type="submit" variant="outline" loading={createMessageMutation.isPending}>
                   <IconArrowRight size={16} />
