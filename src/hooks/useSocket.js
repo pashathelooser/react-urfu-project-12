@@ -1,12 +1,18 @@
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { notifications } from '@mantine/notifications'
+import { useTranslation } from 'react-i18next'
 
 const useSocket = (socket) => {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
 
   useEffect(() => {
     if (!socket || typeof socket.on !== 'function') {
       return undefined
+    }
+    const onConnectError = () => {
+      notifications.show({ color: 'red', title: t('common.error'), message: t('notifications.networkError') })
     }
     const onNewChannel = (channel) =>
       queryClient.setQueryData(['channels'], (prev) => (prev === undefined ? prev : [...prev, channel]))
@@ -28,6 +34,7 @@ const useSocket = (socket) => {
       queryClient.setQueryData(['messages'], (prev) => (prev === undefined ? prev : prev.filter((item) => item.id !== id)))
 
     const handlers = [
+      ['connect_error', onConnectError],
       ['newChannel', onNewChannel],
       ['renameChannel', onRenameChannel],
       ['removeChannel', onRemoveChannel],

@@ -41,11 +41,25 @@ const HomePage = ({ socket }) => {
     },
   })
 
-  const { data: channels = [] } = useChannels()
-  const { data: messages = [], isLoading: isMessagesLoading } = useQuery({
+  const { data: channels = [], isError: isChannelsError } = useChannels()
+  const { data: messages = [], isLoading: isMessagesLoading, isError: isMessagesError } = useQuery({
     queryKey: ['messages'],
     queryFn: () => getMessages(token),
   })
+
+  useEffect(() => {
+    const onOffline = () => {
+      notifications.show({ color: 'red', title: t('common.error'), message: t('notifications.networkError') })
+    }
+    window.addEventListener('offline', onOffline)
+    return () => window.removeEventListener('offline', onOffline)
+  }, [t])
+
+  useEffect(() => {
+    if (isMessagesError || isChannelsError) {
+      notifications.show({ color: 'red', title: t('common.error'), message: t('notifications.loadError') })
+    }
+  }, [isMessagesError, isChannelsError, t])
 
   const createMessageMutation = useMutation({
     mutationFn: (body) => createMessage({ body, channelId: currentChannelId, username }, token),
