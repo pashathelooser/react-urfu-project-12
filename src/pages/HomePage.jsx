@@ -16,7 +16,7 @@ import { IconArrowRight } from '@tabler/icons-react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
-import profanity from '../profanity.js'
+import { maskProfanity } from '../profanity.js'
 import ChannelsList from '../components/ChannelsList.jsx'
 import ChannelModals from '../components/ChannelModals.jsx'
 import Header from '../components/Header.jsx'
@@ -120,7 +120,7 @@ const HomePage = ({ socket }) => {
           </ScrollArea>
           <Box
             component="form"
-            onSubmit={messageForm.onSubmit((values) => createMessageMutation.mutate(profanity.filter(values.body)))}
+            onSubmit={messageForm.onSubmit((values) => createMessageMutation.mutate(maskProfanity(values.body)))}
           >
             <TextInput
               placeholder={t('chat.placeholder')}

@@ -1,5 +1,3 @@
-import Profanity from 'leo-profanity'
+import filter from 'leo-profanity'
 
-const profanity = new Profanity()
-
-export default profanity
+export const maskProfanity = (text) => filter.clean(text)

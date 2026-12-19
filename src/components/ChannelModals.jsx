@@ -3,7 +3,7 @@ import { useForm } from '@mantine/form'
 import { notifications } from '@mantine/notifications'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import profanity from '../profanity.js'
+import { maskProfanity } from '../profanity.js'
 import { createChannel, deleteChannel, renameChannel } from '../api.js'
 import useChannels from '../hooks/useChannels.js'
 import useAuthStore from '../stores/authStore.js'
@@ -51,7 +51,7 @@ const CreateChannelModal = () => {
 
   return (
     <Modal opened onClose={closeModal} title={t('channels.add')}>
-      <Paper component="form" onSubmit={form.onSubmit((values) => mutation.mutate(profanity.filter(values.name.trim())))}>
+      <Paper component="form" onSubmit={form.onSubmit((values) => mutation.mutate(maskProfanity(values.name.trim())))}>
         <TextInput label={t('channels.name')} autoFocus {...form.getInputProps('name')} />
         <Group justify="flex-end" mt="md">
           <Button variant="default" onClick={closeModal}>
@@ -91,7 +91,7 @@ const RenameChannelModal = ({ channel }) => {
 
   return (
     <Modal opened onClose={closeModal} title={t('channels.modalRename')}>
-      <Paper component="form" onSubmit={form.onSubmit((values) => mutation.mutate(profanity.filter(values.name.trim())))}>
+      <Paper component="form" onSubmit={form.onSubmit((values) => mutation.mutate(maskProfanity(values.name.trim())))}>
         <TextInput label={t('channels.name')} autoFocus {...form.getInputProps('name')} />
         <Group justify="flex-end" mt="md">
           <Button variant="default" onClick={closeModal}>
