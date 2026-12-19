@@ -62,7 +62,7 @@ export default {
       passwordRequired: 'Password is required',
       passwordLength: 'Не менее 6 символов',
       confirmRequired: 'Password is required',
-      confirmMismatch: 'Passwords do not match',
+      confirmMismatch: 'Пароли должны совпадать',
     },
     userExists: 'Такой пользователь уже существует',
   },
