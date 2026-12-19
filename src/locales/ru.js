@@ -60,7 +60,7 @@ export default {
       usernameRequired: 'Username is required',
       usernameLength: 'От 3 до 20 символов',
       passwordRequired: 'Password is required',
-      passwordLength: 'Password must be at least 6 characters',
+      passwordLength: 'Не менее 6 символов',
       confirmRequired: 'Password is required',
       confirmMismatch: 'Passwords do not match',
     },
