@@ -21,39 +21,38 @@ const ChannelsList = () => {
       </Group>
       <Stack gap={4}>
         {channels.map((channel) => (
-          <Button
-            key={channel.id}
-            fullWidth
-            justify="flex-start"
-            variant={channel.id === currentChannelId ? 'light' : 'subtle'}
-            p="xs"
-            onClick={() => setCurrentChannelId(channel.id)}
-          >
-            <Group justify="space-between" wrap="nowrap" w="100%">
+          <Group key={channel.id} gap={4} wrap="nowrap">
+            <Button
+              flex={1}
+              justify="flex-start"
+              variant={channel.id === currentChannelId ? 'light' : 'subtle'}
+              p="xs"
+              onClick={() => setCurrentChannelId(channel.id)}
+            >
               <Text fw={700} lineClamp={1}>
                 {`# ${channel.name}`}
               </Text>
-              {channel.id === currentChannelId && (
-                <Menu position="bottom-start">
-                  <Menu.Target>
-                    <ActionIcon aria-hidden="true" variant="subtle" onClick={(event) => event.stopPropagation()}>
-                      <IconChevronDown size={16} />
-                    </ActionIcon>
-                  </Menu.Target>
-                  <Menu.Dropdown>
-                    <Menu.Item onClick={() => openModal({ type: 'rename', channel })}>
-                      {t('channels.rename')}
+            </Button>
+            {channel.id === currentChannelId && (
+              <Menu position="bottom-start">
+                <Menu.Target>
+                  <ActionIcon aria-label={t('channels.actions')} variant="subtle">
+                    <IconChevronDown size={16} />
+                  </ActionIcon>
+                </Menu.Target>
+                <Menu.Dropdown>
+                  <Menu.Item onClick={() => openModal({ type: 'rename', channel })}>
+                    {t('channels.rename')}
+                  </Menu.Item>
+                  {channel.removable && (
+                    <Menu.Item color="red" onClick={() => openModal({ type: 'delete', channel })}>
+                      {t('channels.delete')}
                     </Menu.Item>
-                    {channel.removable && (
-                      <Menu.Item color="red" onClick={() => openModal({ type: 'delete', channel })}>
-                        {t('channels.delete')}
-                      </Menu.Item>
-                    )}
-                  </Menu.Dropdown>
-                </Menu>
-              )}
-            </Group>
-          </Button>
+                  )}
+                </Menu.Dropdown>
+              </Menu>
+            )}
+          </Group>
         ))}
       </Stack>
     </>

@@ -10,7 +10,7 @@ export default {
   channels: {
     title: 'Каналы',
     add: 'Добавить канал',
-    actions: 'Действия с каналом',
+    actions: 'Управление каналом',
     rename: 'Переименовать',
     delete: 'Удалить',
     modalRename: 'Переименовать канал',
@@ -22,7 +22,7 @@ export default {
     deleted: 'Канал удалён',
     errors: {
       required: 'Name is required',
-      length: 'Name length must be from 3 to 20 characters',
+      length: 'От 3 до 20 символов',
       unique: 'Name must be unique',
     },
   },
@@ -58,12 +58,13 @@ export default {
     regError: 'Ошибка регистрации',
     errors: {
       usernameRequired: 'Username is required',
-      usernameLength: 'Username must be from 3 to 20 characters',
+      usernameLength: 'От 3 до 20 символов',
       passwordRequired: 'Password is required',
       passwordLength: 'Password must be at least 6 characters',
       confirmRequired: 'Password is required',
       confirmMismatch: 'Passwords do not match',
     },
+    userExists: 'Такой пользователь уже существует',
   },
   notFound: {
     title: '404',

@@ -107,7 +107,7 @@ const HomePage = ({ socket }) => {
         <Stack h="100%" p="md" gap="md">
           <Paper withBorder p="md" radius="sm">
             <Text fw={700} lineClamp={1}>
-              {`# ${currentChannel?.name ?? ''}`}
+              {currentChannel?.name ?? ''}
             </Text>
             <Text c="dimmed" size="sm">
               {t('chat.messagesCount', { count: channelMessages.length })}

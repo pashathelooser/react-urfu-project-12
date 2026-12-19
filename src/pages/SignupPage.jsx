@@ -58,7 +58,7 @@ const SignupPage = () => {
       authLogin({ token: data.token, username: data.username ?? username })
       navigate('/')
     } catch (e) {
-      setError(e.message || t('signup.regError'))
+      setError(e.status === 409 ? t('signup.userExists') : e.message || t('signup.regError'))
     }
   }
 
