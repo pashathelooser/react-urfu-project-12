@@ -1,4 +1,4 @@
-import { Button, Box, Paper, Title, Anchor } from '@mantine/core'
+import { Button, Box, Paper, Title } from '@mantine/core'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Header from '../components/Header.jsx'
