@@ -1,3 +1,4 @@
+import './sentry.js'
 import './i18n.js'
 import { MantineProvider } from '@mantine/core'
 import { Notifications } from '@mantine/notifications'
