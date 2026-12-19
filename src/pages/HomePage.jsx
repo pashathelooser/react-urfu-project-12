@@ -4,6 +4,7 @@ import {
   AppShell,
   Box,
   Group,
+  Loader,
   Paper,
   ScrollArea,
   Stack,
@@ -11,27 +12,48 @@ import {
   TextInput,
   Title,
 } from '@mantine/core'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useForm } from '@mantine/form'
+import { notifications } from '@mantine/notifications'
+import { IconArrowRight } from '@tabler/icons-react'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
-import { getChannels, getMessages } from '../api.js'
+import { createMessage, getChannels, getMessages } from '../api.js'
+import useSocket from '../hooks/useSocket.js'
 import useAuthStore from '../stores/authStore.js'
 import useUiStore from '../stores/uiStore.js'
 
-const HomePage = () => {
+const HomePage = ({ socket }) => {
   const token = useAuthStore((state) => state.token)
+  const username = useAuthStore((state) => state.username)
   const logout = useAuthStore((state) => state.logout)
   const currentChannelId = useUiStore((state) => state.currentChannelId)
   const setCurrentChannelId = useUiStore((state) => state.setCurrentChannelId)
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
 
-  const { data: channels = [] } = useQuery({
+  useSocket(socket)
+
+  const messageForm = useForm({
+    initialValues: { body: '' },
+    validate: {
+      body: (value) => (value.trim() ? null : 'Message cannot be empty'),
+    },
+  })
+
+  const { data: channels = [], isLoading: isChannelsLoading } = useQuery({
     queryKey: ['channels'],
     queryFn: () => getChannels(token),
   })
-  const { data: messages = [] } = useQuery({
+  const { data: messages = [], isLoading: isMessagesLoading } = useQuery({
     queryKey: ['messages'],
     queryFn: () => getMessages(token),
+  })
+
+  const createMessageMutation = useMutation({
+    mutationFn: (body) => createMessage({ body, channelId: currentChannelId, username }, token),
+    onSuccess: () => messageForm.reset(),
+    onError: (error) => {
+      notifications.show({ color: 'red', title: 'Ошибка', message: error.message })
+    },
   })
 
   useEffect(() => {
@@ -49,7 +71,6 @@ const HomePage = () => {
 
   const handleLogout = () => {
     logout()
-    queryClient.clear()
     navigate('/login')
   }
 
@@ -91,6 +112,7 @@ const HomePage = () => {
             </Text>
           </Paper>
           <ScrollArea flex={1}>
+            {(isChannelsLoading || isMessagesLoading) && <Loader />}
             <Stack gap="xs">
               {channelMessages.map((message) => (
                 <Box key={message.id}>
@@ -102,7 +124,17 @@ const HomePage = () => {
               ))}
             </Stack>
           </ScrollArea>
-          <TextInput placeholder="Введите сообщение..." />
+          <Box component="form" onSubmit={messageForm.onSubmit((values) => createMessageMutation.mutate(values.body))}>
+            <TextInput
+              placeholder="Введите сообщение..."
+              rightSection={
+                <ActionIcon type="submit" variant="outline" loading={createMessageMutation.isPending}>
+                  <IconArrowRight size={16} />
+                </ActionIcon>
+              }
+              {...messageForm.getInputProps('body')}
+            />
+          </Box>
         </Stack>
       </AppShell.Main>
     </AppShell>

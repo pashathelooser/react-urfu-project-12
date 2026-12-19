@@ -25,4 +25,17 @@ export const getChannels = (token) => request('/channels', { token })
 
 export const getMessages = (token) => request('/messages', { token })
 
+export const createChannel = (name, token) => request('/channels', { method: 'POST', body: { name }, token })
+
+export const renameChannel = (id, name, token) => request(`/channels/${id}`, { method: 'PATCH', body: { name }, token })
+
+export const deleteChannel = (id, token) => request(`/channels/${id}`, { method: 'DELETE', token })
+
+export const createMessage = ({ body, channelId, username }, token) =>
+  request('/messages', { method: 'POST', body: { body, channelId, username }, token })
+
+export const renameMessage = (id, body, token) => request(`/messages/${id}`, { method: 'PATCH', body: { body }, token })
+
+export const deleteMessage = (id, token) => request(`/messages/${id}`, { method: 'DELETE', token })
+
 export default request
